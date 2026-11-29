@@ -81,7 +81,9 @@ advertises).
   AND per device — a switch on each device, for each API client: yes for
   this client to see this device's notes, no for the others. The `notes`
   field is simply absent from API responses unless that switch is on for
-  the requesting client and that device.
+  the requesting client and that device. Where the switch is on, the
+  client receives the device's complete, full notes — there is no
+  partial or redacted tier (owner decision, 2026-11-28).
 
 ## 5. Feature surface (approved 2026-11-28)
 
@@ -261,9 +263,11 @@ Decided by the owner, 2026-11-28:
 - HTTPS from v1 (see section 3).
 - One token per client, scopes attached to the client (see section 4).
 - Device notes: names/tags shared with `scan` clients; notes shared only
-  per client, per device, via an owner-controlled switch, default off
-  (see section 4).
+  per client, per device, via an owner-controlled switch, default off —
+  and where the switch is on, the full notes are shared, with no partial
+  tier (see section 4).
+- Job results: polling only in v1 — clients hold and poll `GET /v1/jobs/{id}`
+  for results. No webhooks in v1; a push option can be added in a later
+  version without breaking `/v1`.
 
-Still open:
-1. Webhook/push of completed jobs to a client URL, or polling only in v1?
-   Current draft: polling only.
+All design questions in this section are now decided.
