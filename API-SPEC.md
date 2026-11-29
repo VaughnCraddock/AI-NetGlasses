@@ -45,9 +45,11 @@ Two supported paths, same API either way:
   outer layer. The API token is still required — tailnet membership alone
   does not grant access.
 
-Transport: HTTP over the local/tailnet interface in v1 (both networks are
-owner-controlled; Tailscale traffic is already encrypted end to end).
-HTTPS with an in-app generated certificate is a v2 consideration.
+Transport: HTTPS from v1 (decided by the owner, 2026-11-28). The app
+generates its own certificate on first enable; the certificate fingerprint
+is shown in the app, included in the pairing QR code, and published in the
+mDNS TXT record so clients can pin it instead of blindly trusting it.
+Tailscale traffic is additionally encrypted end to end by Tailscale itself.
 
 Default port: 8734 (configurable in the app; the chosen port is what mDNS
 advertises).
@@ -246,13 +248,14 @@ not pretend otherwise.
   to be generated alongside the implementation) so client authors — human or
   AI — can generate clients and mocks.
 
-## 9. Open questions for the owner
+## 9. Decisions and open questions
 
-1. HTTPS in v1 or v2? Current draft: v2 (Tailscale already encrypts; LAN is
-   owner-controlled).
-2. Should `scan`-scope clients be able to read the full device inventory
+Decided by the owner, 2026-11-28:
+- HTTPS from v1 (see section 3).
+- One token per client, scopes attached to the client (see section 4).
+
+Still open:
+1. Should `scan`-scope clients be able to read the full device inventory
    notes, or names/tags only?
-3. One token per client, or allow a client to hold separate tokens per
-   scope? Current draft: one token, scopes attached to the client.
-4. Webhook/push of completed jobs to a client URL, or polling only in v1?
+2. Webhook/push of completed jobs to a client URL, or polling only in v1?
    Current draft: polling only.
