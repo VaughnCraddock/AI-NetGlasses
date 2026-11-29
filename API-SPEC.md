@@ -75,6 +75,13 @@ advertises).
     and deep/full-range port scans of a single host.
 - A request outside a client's scope returns `403` with the missing scope
   named. A request with no or an unknown token returns `401`.
+- **Notes sharing switch (owner decision, 2026-11-28):** device names and
+  tags are shared with any `scan`-scope client, but a device's free-text
+  notes are private by default. The owner controls notes access per client
+  AND per device — a switch on each device, for each API client: yes for
+  this client to see this device's notes, no for the others. The `notes`
+  field is simply absent from API responses unless that switch is on for
+  the requesting client and that device.
 
 ## 5. Feature surface (approved 2026-11-28)
 
@@ -253,9 +260,10 @@ not pretend otherwise.
 Decided by the owner, 2026-11-28:
 - HTTPS from v1 (see section 3).
 - One token per client, scopes attached to the client (see section 4).
+- Device notes: names/tags shared with `scan` clients; notes shared only
+  per client, per device, via an owner-controlled switch, default off
+  (see section 4).
 
 Still open:
-1. Should `scan`-scope clients be able to read the full device inventory
-   notes, or names/tags only?
-2. Webhook/push of completed jobs to a client URL, or polling only in v1?
+1. Webhook/push of completed jobs to a client URL, or polling only in v1?
    Current draft: polling only.
